@@ -1,5 +1,5 @@
 /**
- * Latency benchmark for the restaurant menu path (issue #795).
+ * Latency benchmark for the restaurant menu path.
  *
  * Measures three things for each dining hall:
  *  1. current  – the AAPI call sequence getRestaurantByDate makes today,
