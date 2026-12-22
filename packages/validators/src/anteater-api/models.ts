@@ -59,7 +59,10 @@ export const getDiningEventsResponseSchema = z.object({
   data: z.array(
     z.object({
       title: z.string(),
-      image: z.string(),
+      image: z
+        .string()
+        .nullable()
+        .transform((image) => image ?? ""),
       restaurantId: z.enum(["brandywine", "anteatery"]),
       description: z.string(),
       start: z.coerce.date(),

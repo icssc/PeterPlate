@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import type { Event } from "@peterplate/validators";
-import { endOfDay, startOfDay } from "date-fns";
+import { differenceInCalendarDays, endOfDay, startOfDay } from "date-fns";
 
 const formatTime = (date: Date) =>
   date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
@@ -15,10 +15,18 @@ export function TodayEvents({ events }: { events: Event[] }) {
       // Some events have no end time (it arrives as the Unix epoch)
       return { event, start, end: end > start ? end : null };
     })
-    .filter(
-      ({ start, end }) =>
-        start <= endOfDay(now) && (end ?? start) >= startOfDay(now),
-    );
+    .filter(({ start, end }) => {
+      // "Every Friday in January" arrives as one event, first Friday to last
+      const isWeekly =
+        end &&
+        differenceInCalendarDays(end, start) >= 7 &&
+        end.getDay() === start.getDay();
+      return (
+        start <= endOfDay(now) &&
+        (end ?? start) >= startOfDay(now) &&
+        (!isWeekly || start.getDay() === now.getDay())
+      );
+    });
 
   if (todayEvents.length === 0) return null;
 
