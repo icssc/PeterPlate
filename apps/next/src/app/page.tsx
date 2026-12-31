@@ -52,7 +52,7 @@ function DiningHallCard({
         className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition dark:bg-surface-elevated"
         sx={{ border: 1, borderColor: "divider" }}
       >
-        <div className={`relative w-full ${compact ? "h-24" : "h-56"}`}>
+        <div className={`relative w-full ${compact ? "h-[120px]" : "h-56"}`}>
           <Image src={src} alt={alt} fill className={imageClassName} priority />
         </div>
         <div
