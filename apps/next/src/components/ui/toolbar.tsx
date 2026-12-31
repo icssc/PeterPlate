@@ -621,10 +621,10 @@ function MobileToolbar(): React.JSX.Element {
 
   const greeting =
     !isMounted || isPending
-      ? "Hi, welcome back!"
+      ? "See what's on the menu today!"
       : user
         ? `Hi ${user.name?.split(" ")[0]}, welcome back!`
-        : "Hi, welcome back!";
+        : "See what's on the menu today!";
 
   return (
     <>
