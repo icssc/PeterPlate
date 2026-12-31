@@ -541,6 +541,7 @@ export function DesktopToolbar(): React.JSX.Element {
 
 function MobileToolbar(): React.JSX.Element {
   const pathname = usePathname();
+  const isDashboard = pathname === "/";
   const isTransparentPage = TRANSPARENT_PAGES.includes(pathname);
   const isScrolled = useScrollTrigger({
     disableHysteresis: true,
@@ -621,10 +622,10 @@ function MobileToolbar(): React.JSX.Element {
 
   const greeting =
     !isMounted || isPending
-      ? "Hi, welcome back!"
+      ? "See what's on the menu today!"
       : user
         ? `Hi ${user.name?.split(" ")[0]}, welcome back!`
-        : "Hi, welcome back!";
+        : "See what's on the menu today!";
 
   return (
     <>
@@ -643,16 +644,18 @@ function MobileToolbar(): React.JSX.Element {
         )}
         {/* Hidden until the bar is solid, so the hall name on the hero image
             never shows through behind it */}
-        <span
-          className={`text-[15px] font-semibold truncate pr-2 transition duration-150 ${
-            isTransparent
-              ? "text-white"
-              : "text-neutral-800 dark:text-neutral-100"
-          } ${isTransparentPage && isScrolled && heroFade < 1 ? "opacity-0" : ""}`}
-        >
-          {greeting}
-        </span>
-        <div className="flex-shrink-0 min-h-[44px] flex items-center justify-center gap-2">
+        {isDashboard && (
+          <span
+            className={`text-[15px] font-semibold truncate pr-2 transition duration-150 ${
+              isTransparent
+                ? "text-white"
+                : "text-neutral-800 dark:text-neutral-100"
+            } ${isTransparentPage && isScrolled && heroFade < 1 ? "opacity-0" : ""}`}
+          >
+            {greeting}
+          </span>
+        )}
+        <div className="ml-auto flex-shrink-0 min-h-[44px] flex items-center justify-center gap-2">
           {tour && (
             <Tooltip title={tour.label}>
               <span>

@@ -55,7 +55,7 @@ const PopularDishCardContent = React.forwardRef<
 
   return (
     <Card
-      className={`w-full h-full min-h-[210px] flex flex-col rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer text-left p-0 ${conflictsWithUserPrefs ? "opacity-70" : ""}`}
+      className={`${compact ? "w-[186px] h-[135px] shrink-0" : "w-full h-full min-h-[210px]"} flex flex-col rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer text-left p-0 ${conflictsWithUserPrefs ? "opacity-70" : ""}`}
       sx={{
         backgroundImage: "none",
         backgroundColor: conflictsWithUserPrefs
@@ -67,7 +67,7 @@ const PopularDishCardContent = React.forwardRef<
     >
       {/* Dish image */}
       <Box
-        className="relative w-full aspect-[16/9] flex-shrink-0"
+        className={`relative w-full shrink-0 ${compact ? "h-[72px]" : "aspect-[16/9]"}`}
         sx={{ bgcolor: "background.paper" }}
       >
         {dish.imageUrl ? (
@@ -84,7 +84,9 @@ const PopularDishCardContent = React.forwardRef<
           </div>
         )}
       </Box>
-      <Box className="flex flex-col flex-1 p-4">
+      <Box
+        className={`flex flex-col flex-1 min-h-0 ${compact ? "p-2" : "p-4"}`}
+      >
         <Typography
           className="text-sm font-semibold leading-tight line-clamp-2 mb-1"
           color="primary"

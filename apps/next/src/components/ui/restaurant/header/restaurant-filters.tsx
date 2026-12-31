@@ -159,6 +159,14 @@ export function RestaurantFilters({
               onOpen={() => setIsDatePickerOpen(true)}
               onClose={() => setIsDatePickerOpen(false)}
               slotProps={{
+                day: {
+                  sx: {
+                    "&.Mui-disabled": {
+                      color: "text.disabled",
+                      opacity: 0.5,
+                    },
+                  },
+                },
                 textField: {
                   size: "small",
                   fullWidth: true,
