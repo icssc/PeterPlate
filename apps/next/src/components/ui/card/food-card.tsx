@@ -203,7 +203,7 @@ const FoodCardContent = React.forwardRef<HTMLDivElement, FoodCardContentProps>(
                       noWrap
                       color="text.primary"
                       className={cn(
-                        "text-sm font-normal",
+                        "text-sm font-normal line-clamp-2 whitespace-normal",
                         !dish.description && "italic",
                       )}
                     >
