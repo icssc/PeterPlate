@@ -70,13 +70,12 @@ export function DishesView({
             id={station.name.toLowerCase()}
             className="[&_#food-scroll]:h-auto [&_#food-scroll]:overflow-y-visible mb-8 scroll-mt-4"
           >
-            <div className="my-4">
+            <div className="mb-4 md:my-4">
               <Typography
                 variant="h5"
-                fontWeight={700}
+                fontWeight={600}
                 color="text.primary"
-                className="w-full bg-primary-accent/20 pl-4 py-2 rounded-xl text-sky-700 dark:bg-[#46566a] dark:text-white"
-                sx={{ fontSize: "1.875rem" }}
+                className="text-xl md:text-3xl md:font-bold w-full bg-primary-accent/20 pl-4 py-2 rounded-xl text-sky-700 dark:bg-[#46566a] dark:text-blue-300 dark:md:text-white"
               >
                 {toTitleCase(station.name)}
               </Typography>
