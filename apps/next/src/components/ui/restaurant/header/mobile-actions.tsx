@@ -50,9 +50,9 @@ export function MobileActions({
         aria-label={isFiltersExpanded ? "Hide filters" : "Show filters"}
         aria-expanded={isFiltersExpanded}
         size="small"
-        className="!text-sky-700 dark:!text-blue-300"
+        className="!text-sky-700 dark:!text-white"
       >
-        <MoreVert className="" />
+        <MoreVert />
       </IconButton>
       <RestaurantDrawerWrapper
         open={isFiltersExpanded}
@@ -81,7 +81,7 @@ export function MobileActions({
           <span className="whitespace-nowrap overflow-hidden text-ellipsis">
             View Special Schedules
           </span>
-          <BeachAccess className="text-sky-700" />
+          <BeachAccess className="text-sky-700 dark:text-blue-300" />
         </Button>
         <RestaurantDrawerWrapper
           open={isScheduleDrawerOpen}
@@ -133,6 +133,7 @@ export function MobileActions({
                           variant="caption"
                           color="text.secondary"
                           fontWeight={500}
+                          className="dark:text-zinc-400"
                         >
                           {dateRange}
                         </Typography>

@@ -61,7 +61,7 @@ export function RestaurantDrawerWrapper({
       <div className={`px-6 pb-7 pt-6 border-t`}>
         <Button
           variant="contained"
-          className="w-full px-6 py-2 text-base font-normal rounded-lg !border-sky-700 dark:!border-blue-300 dark:!text-white hover:bg-sky-100 dark:hover:!bg-zinc-700 !flex-nowrap !items-center gap-2"
+          className="w-full px-6 py-2 text-base font-normal rounded-lg !border-sky-700 dark:!border-blue-300 dark:!text-black hover:bg-sky-100 dark:hover:!bg-zinc-700 !flex-nowrap !items-center gap-2"
           type="button"
           onClick={() => onClickActionButton()}
         >

@@ -88,7 +88,7 @@ export function RestaurantFilters({
         id="tour-meal-select"
         className={isDesktop ? "w-52 grow" : "flex w-full gap-2"}
       >
-        {/* Meal menu: Dropdown on desktop and drawer on mobile */}
+        {/* Meal menu: Dropdown on desktop */}
         <FormControl fullWidth={isDesktop} size="small" variant="outlined">
           {isDesktop ? (
             <>
@@ -172,6 +172,7 @@ export function RestaurantFilters({
             </>
           ) : (
             <>
+              {/* Meal menu: Dropdown on mobile */}
               <InputLabel
                 id="meal-select-label"
                 className={cn(
@@ -225,7 +226,7 @@ export function RestaurantFilters({
                         className={cn(
                           "flex justify-between text-left px-3 py-2 text-base font-medium rounded-md transition-colors",
                           isSelected
-                            ? "bg-sky-700/20 text-sky-700 outline outline-solid outline-sky-700 dark:bg-blue-300 dark:text-gray-900"
+                            ? "bg-sky-700/20 text-sky-700 outline outline-solid outline-blue-300 dark:bg-blue-300/20 dark:text-blue-300"
                             : "text-neutral-800 hover:bg-slate-100 dark:text-white dark:hover:bg-[var(--surface-tinted)]",
                         )}
                         onClick={() => {
@@ -236,8 +237,8 @@ export function RestaurantFilters({
                         <Typography
                           variant="body1"
                           className={cn(
-                            "text-gray-500 [.Mui-selected_&]:!text-white dark:text-zinc-400 dark:[.Mui-selected_&]:!text-gray-900",
-                            isSelected && "text-sky-700",
+                            "text-gray-500 dark:text-zinc-400",
+                            isSelected && "text-sky-700 dark:text-blue-300",
                           )}
                         >
                           {timeString}
@@ -282,7 +283,7 @@ export function RestaurantFilters({
                     className={cn(
                       "text-left px-3 py-2 text-base font-medium rounded-md transition-colors",
                       isSelected
-                        ? "bg-sky-700/20 text-sky-700 outline outline-solid outline-sky-700 dark:bg-blue-300 dark:text-gray-900"
+                        ? "bg-sky-700/20 text-sky-700 outline outline-solid outline-sky-700 dark:outline-blue-300 dark:bg-blue-300/20 dark:text-blue-300"
                         : "text-neutral-800 hover:bg-slate-100 dark:text-white dark:hover:bg-[var(--surface-tinted)]",
                     )}
                     onClick={() => {

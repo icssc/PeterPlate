@@ -58,7 +58,7 @@ export function MobileDatePicker({
                 className: "!cursor-pointer",
               },
               className:
-                "[&_.MuiPickersSectionList-root]:!text-sm bg-white dark:bg-surface-scroll [&_fieldset]:!border-sky-700 dark:[&_fieldset]:!border-blue-300 [&:hover_fieldset]:!border-sky-700 dark:[&:hover_fieldset]:!border-blue-300 [&_.Mui-focused_fieldset]:!border-sky-700 dark:[&_.Mui-focused_fieldset]:!border-blue-300 [&_.MuiSvgIcon-root]:!text-sky-700 dark:[&_.MuiSvgIcon-root]:!text-blue-300 !cursor-pointer",
+                "[&_.MuiPickersSectionList-root]:!text-sm bg-white dark:!bg-transparent dark:bg-surface-scroll [&_fieldset]:!border-sky-700 dark:[&_fieldset]:!border-blue-300 [&:hover_fieldset]:!border-sky-700 dark:[&:hover_fieldset]:!border-blue-300 [&_.Mui-focused_fieldset]:!border-sky-700 dark:[&_.Mui-focused_fieldset]:!border-blue-300 [&_.MuiSvgIcon-root]:!text-sky-700 dark:[&_.MuiSvgIcon-root]:!text-blue-300 !cursor-pointer",
             },
             openPickerIcon: {
               className: "!text-sky-700 dark:!text-blue-300",
@@ -85,7 +85,7 @@ export function MobileDatePicker({
             slotProps={{
               calendarHeader: {
                 className:
-                  "[&_.MuiPickersCalendarHeader-label]:!text-sky-700 [&_.MuiPickersCalendarHeader-label]:!text-xl [&_.MuiPickersCalendarHeader-label]:font-bold",
+                  "[&_.MuiPickersCalendarHeader-label]:!text-sky-700 dark:[&_.MuiPickersCalendarHeader-label]:!text-blue-300 [&_.MuiPickersCalendarHeader-label]:!text-xl [&_.MuiPickersCalendarHeader-label]:font-bold",
               },
             }}
             minDate={calendarRange.earliest}
