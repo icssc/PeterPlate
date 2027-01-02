@@ -70,7 +70,7 @@ export function DishesView({
             id={station.name.toLowerCase()}
             className="[&_#food-scroll]:h-auto [&_#food-scroll]:overflow-y-visible mb-8 scroll-mt-4"
           >
-            <div className="my-4">
+            <div className="mb-4 md:my-4">
               <Typography
                 variant="h5"
                 fontWeight={700}
